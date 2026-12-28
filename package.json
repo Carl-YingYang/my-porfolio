@@ -5,7 +5,6 @@
   "type": "module",
   "scripts": {
     "dev": "vite",
-    "dev:api": "npx --yes vercel dev",
     "build": "vite build",
     "preview": "vite preview",
     "lint": "eslint .",

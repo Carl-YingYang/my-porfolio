@@ -16,7 +16,7 @@ import { test, beforeEach, after } from 'node:test';
 import { mkdtemp, rm } from 'node:fs/promises';
 import { tmpdir } from 'node:os';
 import { join, dirname } from 'node:path';
-import { fileURLToPath } from 'node:url';
+import { fileURLToPath, pathToFileURL } from 'node:url';
 
 const here = dirname(fileURLToPath(import.meta.url));
 const repoRoot = join(here, '..');
@@ -43,7 +43,10 @@ await build({
   ],
 });
 
-const { default: handler } = await import(bundlePath);
+// pathToFileURL is required for Windows: a raw `C:\...` absolute path is an
+// invalid ESM specifier (ERR_UNSUPPORTED_ESM_URL_SCHEME), while a file:// URL
+// works on every platform.
+const { default: handler } = await import(pathToFileURL(bundlePath).href);
 
 // --- Mock helpers ---
 const REAL_GROQ_URL = 'https://api.groq.com/openai/v1/chat/completions';

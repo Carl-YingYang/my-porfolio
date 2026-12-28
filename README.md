@@ -9,21 +9,24 @@ assistant powered by the Groq API (`api/chat.ts` serverless function).
 ```bash
 npm install
 
-# Frontend only (http://localhost:5173). The /api/chat route is NOT served here.
+# Frontend + /api/chat together on the Vite dev server (http://localhost:5173).
+# No Vercel CLI, vercel login, or vercel link needed — a development-only
+# Vite middleware serves api/chat.ts locally and reads .env.local server-side.
 npm run dev
 
-# Frontend + /api/chat together via the Vercel CLI (http://localhost:3000).
-# One-time setup: `npx vercel login`, then `npx vercel link` (or answer the prompts).
-npm run dev:api
-
 # Typecheck, lint, production build
-npx tsc --noEmit
 npm run lint
 npm run build
 
 # Unit tests for the chat API handler (no network access needed)
 npm run test:api
 ```
+
+Then open `http://localhost:5173` and test O.M.N.I. directly. The chat API
+responds at `http://localhost:5173/api/chat`.
+
+> Requires Node.js 22+ (the API test suite and middleware use modern
+> built-ins).
 
 ## Environment variables
 
@@ -41,7 +44,8 @@ GROQ_MODEL=openai/gpt-oss-20b
 Setup:
 
 1. Copy `.env.example` to `.env.local` and fill in your real key.
-2. `npm run dev:api` loads `.env.local` automatically for local development.
+2. `npm run dev` — the development middleware loads `.env.local`
+   server-side automatically; the key never reaches the browser.
 3. For production, set both variables in Vercel (Project Settings →
    Environment Variables).
 
@@ -57,6 +61,10 @@ missing credentials (`500`), invalid requests (`400`/`405`), provider errors
 (`502`), and timeouts (`504`). The chatbot UI lives in
 `src/components/ChatWidget.tsx` and degrades gracefully when the API is
 unavailable.
+
+Locally, the same handler is mounted on the Vite dev server by the
+`omni-dev-chat-api` middleware in `vite.config.ts` (development mode only),
+so local behavior matches production without the Vercel CLI.
 
 ## Deployment
 
