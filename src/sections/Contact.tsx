@@ -53,7 +53,8 @@ export default function Contact() {
       <div className="mx-auto max-w-content px-4 sm:px-6 lg:px-8">
         <div id="contact-heading">
           <SectionHeading index="06" title="Contact">
-            Interested in working together or discussing a project? Feel free to reach out.
+            The fastest way to reach me is email — for collaborations, opportunities, or
+            questions about my work.
           </SectionHeading>
         </div>
 
@@ -64,17 +65,16 @@ export default function Contact() {
               <p className="meta-label mb-3 flex items-center gap-2">
                 <Mail size={14} aria-hidden="true" /> Email
               </p>
-              <p className="text-lg font-semibold tracking-tight sm:text-xl">
+              <p className="break-all text-lg font-semibold tracking-tight sm:text-xl">
                 {profile.email}
               </p>
-              <p className="mt-3 text-sm leading-relaxed text-subtle">
-                The most direct way to reach me for collaborations, opportunities, or questions
-                about my work.
+              <p className="mt-3 max-w-[52ch] text-[15px] leading-[1.7] text-subtle">
+                I read email regularly and reply as soon as I can.
               </p>
             </div>
             <a
               href={`mailto:${profile.email}`}
-              className="mt-6 inline-flex w-fit items-center gap-2 border border-line bg-brand px-5 py-3 text-sm font-semibold text-white shadow-nb transition-transform hover:translate-x-[1px] hover:translate-y-[1px] hover:shadow-nb-sm active:translate-x-[3px] active:translate-y-[3px] active:shadow-none"
+              className="mt-6 inline-flex min-h-[44px] w-fit items-center gap-2 border border-line bg-brand px-5 py-3 text-sm font-semibold text-white shadow-nb transition-transform hover:translate-x-[1px] hover:translate-y-[1px] hover:shadow-nb-sm active:translate-x-[3px] active:translate-y-[3px] active:shadow-none"
             >
               Send an Email <ArrowUpRight size={16} aria-hidden="true" />
             </a>

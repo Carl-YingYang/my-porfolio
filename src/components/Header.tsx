@@ -91,7 +91,7 @@ export default function Header() {
           aria-expanded={menuOpen}
           aria-controls="mobile-nav"
           aria-label={menuOpen ? 'Close navigation menu' : 'Open navigation menu'}
-          className="flex h-10 w-10 items-center justify-center border border-line bg-surface text-ink shadow-nb-sm transition-transform active:translate-y-px md:hidden"
+          className="flex h-11 w-11 items-center justify-center border border-line bg-surface text-ink shadow-nb-sm transition-transform active:translate-y-px md:hidden"
         >
           {menuOpen ? <X size={18} aria-hidden="true" /> : <Menu size={18} aria-hidden="true" />}
         </button>

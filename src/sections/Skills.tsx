@@ -1,6 +1,10 @@
 import SectionHeading from '../components/SectionHeading';
 import { skills } from '../data/portfolio';
 
+/**
+ * Documentation-style skills list: category label on the left,
+ * technologies as a readable monospace line on the right — no pill walls.
+ */
 export default function Skills() {
   return (
     <section
@@ -10,38 +14,26 @@ export default function Skills() {
     >
       <div className="mx-auto max-w-content px-4 sm:px-6 lg:px-8">
         <div id="skills-heading">
-          <SectionHeading index="04" title="Technical Skills">
-            Organized by category. These reflect technologies I have used in coursework, projects,
-            and internship work.
+          <SectionHeading index="04" title="Skills">
+            Technologies I have used across coursework, projects, and internship work —
+            grouped by where they fit in a stack.
           </SectionHeading>
         </div>
 
-        <div className="grid gap-5 sm:grid-cols-2 lg:grid-cols-3">
-          {skills.map((group) => (
-            <div key={group.category} className="nb-card p-5 sm:p-6">
-              <h3 className="text-sm font-semibold tracking-tight">{group.category}</h3>
-              <div className="mt-4 flex flex-wrap gap-1.5">
-                {group.items.map((item) => (
-                  <span
-                    key={item}
-                    className="border border-line/50 bg-cream px-2 py-1 font-mono text-[11px] text-ink"
-                  >
-                    {item}
-                  </span>
-                ))}
+        <div className="nb-card shadow-nb">
+          <dl className="divide-y divide-cream-deep">
+            {skills.map((group) => (
+              <div
+                key={group.category}
+                className="grid gap-1.5 px-5 py-5 sm:px-7 lg:grid-cols-[240px_1fr] lg:gap-6 lg:px-8"
+              >
+                <dt className="text-sm font-semibold tracking-tight">{group.category}</dt>
+                <dd className="font-mono text-[13px] leading-[1.8] text-subtle">
+                  {group.items.join(' · ')}
+                </dd>
               </div>
-            </div>
-          ))}
-
-          {/* Orientation note fills the grid gracefully */}
-          <div className="nb-card bg-brand-soft p-5 sm:p-6">
-            <h3 className="text-sm font-semibold tracking-tight">How I work</h3>
-            <p className="mt-3 text-sm leading-relaxed text-ink">
-              I prefer to understand the workflow first, then choose the simplest stack that solves
-              it — whether that is an internal management system, an AI-assisted document pipeline,
-              or a customer-facing booking tool.
-            </p>
-          </div>
+            ))}
+          </dl>
         </div>
       </div>
     </section>

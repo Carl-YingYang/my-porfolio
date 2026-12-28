@@ -1,7 +1,12 @@
-import { ExternalLink, FileWarning, Info } from 'lucide-react';
+import { ExternalLink, Info } from 'lucide-react';
 import SectionHeading from '../components/SectionHeading';
 import { projects } from '../data/portfolio';
 
+/**
+ * Featured projects — the visual centerpiece of the page.
+ * The two cards alternate their media side to keep the layout varied,
+ * and each leads with what the project is for, not how it is built.
+ */
 export default function Projects() {
   return (
     <section
@@ -11,77 +16,79 @@ export default function Projects() {
     >
       <div className="mx-auto max-w-content px-4 sm:px-6 lg:px-8">
         <div id="projects-heading">
-          <SectionHeading index="03" title="Featured Projects">
-            Two projects that best represent how I work: applied AI for document understanding, and
-            systems for real organizational workflows.
+          <SectionHeading index="03" title="Selected Projects">
+            The two projects that best represent my work: an AI-assisted legal literacy app,
+            and a practicum management platform for real organizational workflows.
           </SectionHeading>
         </div>
 
-        <div className="space-y-10">
-          {projects.map((project) => (
+        <div className="space-y-12">
+          {projects.map((project, index) => (
             <article key={project.id} className="nb-card overflow-hidden shadow-nb">
-              {/* Card header — repository-style */}
-              <div className="flex flex-col gap-3 border-b border-line bg-cream-deep/50 px-5 py-4 sm:flex-row sm:items-center sm:justify-between sm:px-7">
-                <div className="flex flex-wrap items-center gap-2">
-                  <h3 className="font-mono text-base font-semibold tracking-tight sm:text-lg">
+              {/* Repository-style header */}
+              <div className="flex flex-col gap-3 border-b border-line bg-cream-deep/50 px-5 py-4 sm:px-7 lg:flex-row lg:items-center lg:justify-between">
+                <div className="flex flex-wrap items-center gap-2.5">
+                  <h3 className="font-mono text-lg font-semibold tracking-tight">
                     {project.name}
                   </h3>
                   <span className="border border-line bg-brand-soft px-2 py-0.5 font-mono text-[11px] font-medium text-brand-deep">
                     {project.category}
                   </span>
                   {project.status && (
-                    <span className="border border-line bg-amber-100 px-2 py-0.5 font-mono text-[11px] font-medium text-ink">
+                    <span className="inline-flex items-center gap-1.5 border border-line bg-amber-100 px-2 py-0.5 font-mono text-[11px] font-medium text-ink">
+                      <span aria-hidden="true" className="h-1.5 w-1.5 rounded-full bg-amber-500" />
                       {project.status}
                     </span>
                   )}
                 </div>
-                <p className="text-xs text-subtle">Role: {project.role}</p>
+                <p className="font-mono text-xs text-subtle">
+                  {project.period} · {project.role}
+                </p>
               </div>
 
-              <div className="grid gap-7 px-5 py-6 sm:px-7 lg:grid-cols-2">
-                {/* Text content */}
-                <div className="flex flex-col">
-                  <p className="text-sm leading-relaxed text-ink sm:text-[15px]">
+              <div className="grid gap-8 px-5 py-6 sm:px-7 lg:grid-cols-2 lg:gap-10 lg:py-8">
+                {/* Text content — first in DOM for readability */}
+                <div className={index % 2 === 1 ? 'lg:order-2' : ''}>
+                  <p className="max-w-[60ch] text-[15px] leading-[1.7] text-ink sm:text-base">
                     {project.description}
                   </p>
 
                   <div className="mt-5">
-                    <p className="meta-label mb-2">Problem being addressed</p>
-                    <p className="text-sm leading-relaxed text-subtle">{project.problem}</p>
+                    <p className="meta-label mb-2">Why it exists</p>
+                    <p className="max-w-[60ch] text-[15px] leading-[1.7] text-subtle">
+                      {project.problem}
+                    </p>
                   </div>
 
                   <div className="mt-5">
-                    <p className="meta-label mb-2">What I built</p>
-                    <ul className="space-y-2">
+                    <p className="meta-label mb-2.5">What I built</p>
+                    <ul className="space-y-2.5">
                       {project.keyPoints.map((point) => (
-                        <li key={point.slice(0, 32)} className="flex items-start gap-2.5 text-sm text-subtle">
-                          <span aria-hidden="true" className="mt-[7px] h-1.5 w-1.5 shrink-0 bg-brand" />
+                        <li
+                          key={point.slice(0, 32)}
+                          className="flex items-start gap-2.5 text-[15px] leading-[1.65] text-subtle"
+                        >
+                          <span
+                            aria-hidden="true"
+                            className="mt-[9px] h-1.5 w-1.5 shrink-0 bg-brand"
+                          />
                           {point}
                         </li>
                       ))}
                     </ul>
                   </div>
 
-                  <div className="mt-5">
-                    <p className="meta-label mb-2.5">Technologies</p>
-                    <div className="flex flex-wrap gap-1.5">
-                      {project.tech.map((tech) => (
-                        <span
-                          key={tech}
-                          className="border border-line/50 bg-cream px-2 py-0.5 font-mono text-[11px] text-ink"
-                        >
-                          {tech}
-                        </span>
-                      ))}
-                    </div>
-                  </div>
+                  <p className="mt-5 border-t border-cream-deep pt-4 font-mono text-xs leading-relaxed text-subtle">
+                    <span className="font-semibold text-ink">Stack: </span>
+                    {project.tech.join(' · ')}
+                  </p>
 
                   <div className="mt-6 flex flex-wrap gap-3">
                     <a
                       href={project.github}
                       target="_blank"
                       rel="noreferrer"
-                      className="inline-flex items-center gap-1.5 border border-line bg-brand px-4 py-2.5 text-xs font-semibold text-white shadow-nb-sm transition-transform hover:translate-x-[1px] hover:translate-y-[1px] hover:shadow-none active:translate-x-[2px] active:translate-y-[2px]"
+                      className="inline-flex min-h-[44px] items-center gap-1.5 border border-line bg-brand px-4 py-2.5 text-xs font-semibold text-white shadow-nb-sm transition-transform hover:translate-x-[1px] hover:translate-y-[1px] hover:shadow-none active:translate-x-[2px] active:translate-y-[2px]"
                     >
                       View on GitHub <ExternalLink size={13} aria-hidden="true" />
                     </a>
@@ -90,49 +97,57 @@ export default function Projects() {
                         href={project.live}
                         target="_blank"
                         rel="noreferrer"
-                        className="inline-flex items-center gap-1.5 border border-line bg-surface px-4 py-2.5 text-xs font-semibold text-ink shadow-nb-sm transition-transform hover:translate-x-[1px] hover:translate-y-[1px] hover:shadow-none active:translate-x-[2px] active:translate-y-[2px]"
+                        className="inline-flex min-h-[44px] items-center gap-1.5 border border-line bg-surface px-4 py-2.5 text-xs font-semibold text-ink shadow-nb-sm transition-transform hover:translate-x-[1px] hover:translate-y-[1px] hover:shadow-none active:translate-x-[2px] active:translate-y-[2px]"
                       >
                         Live website <ExternalLink size={13} aria-hidden="true" />
+                      </a>
+                    )}
+                    {project.portfolio && (
+                      <a
+                        href={project.portfolio}
+                        target="_blank"
+                        rel="noreferrer"
+                        className="inline-flex min-h-[44px] items-center gap-1.5 border border-line bg-surface px-4 py-2.5 text-xs font-semibold text-ink shadow-nb-sm transition-transform hover:translate-x-[1px] hover:translate-y-[1px] hover:shadow-none active:translate-x-[2px] active:translate-y-[2px]"
+                      >
+                        Project portfolio <ExternalLink size={13} aria-hidden="true" />
                       </a>
                     )}
                   </div>
                 </div>
 
-                {/* Media */}
-                <div className="flex flex-col gap-3">
-                  {project.media && (
+                {/* Media — alternates sides on desktop */}
+                <div className={`flex flex-col gap-3 ${index % 2 === 1 ? 'lg:order-1' : ''}`}>
+                  {project.media.type === 'video' ? (
                     <div className="border border-line bg-cream-deep/40">
-                      {project.media.type === 'video' ? (
-                        <video
-                          src={project.media.src}
-                          controls
-                          playsInline
-                          preload="metadata"
-                          className="aspect-video w-full bg-black object-contain"
-                          aria-label={project.media.alt}
-                        >
-                          Your browser does not support the video tag.
-                        </video>
-                      ) : (
-                        <img
-                          src={project.media.src}
-                          alt={project.media.alt}
-                          loading="lazy"
-                          width={1200}
-                          height={750}
-                          className="h-auto w-full object-cover"
-                        />
-                      )}
+                      <video
+                        src={project.media.src}
+                        controls
+                        playsInline
+                        preload="metadata"
+                        className="aspect-video w-full bg-black object-contain"
+                        aria-label={project.media.alt}
+                      >
+                        Your browser does not support the video tag.
+                      </video>
+                    </div>
+                  ) : (
+                    <div className="border border-line bg-cream-deep/40">
+                      <img
+                        src={project.media.src}
+                        alt={project.media.alt}
+                        loading="lazy"
+                        width={1200}
+                        height={750}
+                        className="h-auto w-full object-cover"
+                      />
                     </div>
                   )}
-                  {project.media?.type === 'video' && (
-                    <p className="text-xs text-subtle">
-                      Demonstration video — press play to watch. No autoplay.
-                    </p>
+                  {project.mediaCaption && (
+                    <p className="text-xs leading-relaxed text-subtle">{project.mediaCaption}</p>
                   )}
                   {project.note && (
-                    <p className="flex items-start gap-2 border border-line/40 bg-brand-soft/60 px-3 py-2.5 text-xs leading-relaxed text-ink">
-                      <Info size={14} className="mt-0.5 shrink-0 text-brand-deep" aria-hidden="true" />
+                    <p className="mt-auto flex items-start gap-2 border border-line/40 bg-brand-soft/60 px-3.5 py-3 text-[13px] leading-relaxed text-ink">
+                      <Info size={15} className="mt-0.5 shrink-0 text-brand-deep" aria-hidden="true" />
                       {project.note}
                     </p>
                   )}
@@ -141,14 +156,6 @@ export default function Projects() {
             </article>
           ))}
         </div>
-
-        {/* Legal positioning footnote for the thesis project */}
-        <p className="mt-6 flex items-start gap-2 text-xs text-subtle">
-          <FileWarning size={14} className="mt-0.5 shrink-0" aria-hidden="true" />
-          Lex-Simple is labeled as a thesis project. Clause analysis highlights potentially risky,
-          complex, or unusual provisions for review — it does not classify clauses as illegal or
-          unenforceable.
-        </p>
       </div>
     </section>
   );

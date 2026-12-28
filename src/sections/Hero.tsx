@@ -1,5 +1,5 @@
 import { motion } from 'framer-motion';
-import { ArrowRight, Mail, MapPin } from 'lucide-react';
+import { ArrowRight, Mail } from 'lucide-react';
 import profileImg from '../assets/pfp/Profile.webp';
 import { education, profile } from '../data/portfolio';
 
@@ -23,52 +23,51 @@ export default function Hero() {
         }}
       />
 
-      <div className="relative mx-auto grid max-w-content items-center gap-10 px-4 pb-16 pt-12 sm:px-6 lg:grid-cols-[1.15fr_0.85fr] lg:gap-14 lg:px-8 lg:pb-20 lg:pt-16">
+      <div className="relative mx-auto grid max-w-content items-center gap-10 px-4 pb-16 pt-12 sm:px-6 lg:grid-cols-[1.2fr_0.8fr] lg:gap-14 lg:px-8 lg:pb-24 lg:pt-20">
         {/* Left: identity + CTAs */}
         <motion.div {...fadeUp(0)} className="flex flex-col items-start">
-          <span className="inline-flex items-center gap-2 border border-line bg-surface px-3 py-1.5 text-xs font-medium text-ink shadow-nb-sm">
-            <span className="relative flex h-2 w-2" aria-hidden="true">
-              <span className="absolute inline-flex h-full w-full animate-ping rounded-full bg-emerald-500 opacity-60" />
-              <span className="relative inline-flex h-2 w-2 rounded-full bg-emerald-500" />
-            </span>
-            {profile.availability}
-          </span>
+          <p className="font-mono text-xs uppercase tracking-[0.22em] text-subtle">
+            Developer Portfolio
+          </p>
 
-          <h1 className="mt-5 text-4xl font-bold tracking-tight sm:text-5xl lg:text-[3.25rem] lg:leading-[1.08]">
-            {profile.name}
+          <h1 className="mt-4 text-4xl font-bold tracking-tight sm:text-5xl lg:text-[3.4rem] lg:leading-[1.06]">
+            Carl Micky T.{' '}
+            <span className="relative inline-block whitespace-nowrap">
+              Nieva
+              <span
+                aria-hidden="true"
+                className="absolute inset-x-0 bottom-1 -z-10 h-3 bg-brand-soft sm:h-4"
+              />
+            </span>
           </h1>
 
-          <p className="mt-3 text-base font-semibold text-brand-deep sm:text-lg">{profile.role}</p>
+          <p className="mt-4 text-base font-semibold text-brand-deep sm:text-lg">
+            {profile.role}
+          </p>
 
-          <p className="mt-5 max-w-xl text-sm leading-relaxed text-subtle sm:text-[15px]">
+          <p className="mt-5 max-w-[52ch] text-base leading-[1.7] text-subtle sm:text-[17px]">
             {profile.intro}
           </p>
 
-          <div className="mt-5 flex flex-wrap items-center gap-2" aria-label="Focus areas">
-            {profile.heroLabels.map((label) => (
-              <span
-                key={label}
-                className="border border-line/60 bg-brand-soft px-2.5 py-1 font-mono text-[11px] font-medium text-brand-deep"
-              >
-                {label}
-              </span>
-            ))}
-          </div>
-
-          <div className="mt-7 flex flex-wrap items-center gap-3">
+          <div className="mt-8 flex flex-wrap items-center gap-3">
             <a
               href="#projects"
-              className="inline-flex items-center gap-2 border border-line bg-brand px-5 py-3 text-sm font-semibold text-white shadow-nb transition-transform hover:translate-x-[1px] hover:translate-y-[1px] hover:shadow-nb-sm active:translate-x-[3px] active:translate-y-[3px] active:shadow-none"
+              className="inline-flex min-h-[44px] items-center gap-2 border border-line bg-brand px-5 py-3 text-sm font-semibold text-white shadow-nb transition-transform hover:translate-x-[1px] hover:translate-y-[1px] hover:shadow-nb-sm active:translate-x-[3px] active:translate-y-[3px] active:shadow-none"
             >
               View Projects <ArrowRight size={16} aria-hidden="true" />
             </a>
             <a
               href="#contact"
-              className="inline-flex items-center gap-2 border border-line bg-surface px-5 py-3 text-sm font-semibold text-ink shadow-nb transition-transform hover:translate-x-[1px] hover:translate-y-[1px] hover:shadow-nb-sm active:translate-x-[3px] active:translate-y-[3px] active:shadow-none"
+              className="inline-flex min-h-[44px] items-center gap-2 border border-line bg-surface px-5 py-3 text-sm font-semibold text-ink shadow-nb transition-transform hover:translate-x-[1px] hover:translate-y-[1px] hover:shadow-nb-sm active:translate-x-[3px] active:translate-y-[3px] active:shadow-none"
             >
               <Mail size={16} aria-hidden="true" /> Contact Me
             </a>
           </div>
+
+          <p className="mt-6 flex items-center gap-2 text-sm text-subtle">
+            <span aria-hidden="true" className="h-1.5 w-1.5 rounded-full bg-emerald-500" />
+            {profile.availability}
+          </p>
         </motion.div>
 
         {/* Right: compact profile card */}
@@ -91,22 +90,24 @@ export default function Hero() {
                 />
               </div>
               <p className="mt-5 text-center text-sm font-semibold">{profile.displayName}</p>
-              <p className="mt-1 text-center text-xs text-subtle">{profile.role}</p>
-              <dl className="mt-5 w-full space-y-2 border-t border-cream-deep pt-4 text-xs">
-                <div className="flex items-start gap-2">
-                  <MapPin size={14} className="mt-0.5 shrink-0 text-brand" aria-hidden="true" />
+              <dl className="mt-4 w-full space-y-2.5 border-t border-cream-deep pt-4 text-sm">
+                <div className="flex items-start gap-2.5">
+                  <span aria-hidden="true" className="mt-[7px] h-1.5 w-1.5 shrink-0 bg-brand" />
                   <div>
                     <dt className="sr-only">Location</dt>
                     <dd className="text-subtle">{profile.location}</dd>
                   </div>
                 </div>
-                <div>
-                  <dt className="sr-only">Education</dt>
-                  <dd className="text-subtle">
-                    <span className="font-medium text-ink">{education.degree}</span>
-                    <br />
-                    {education.graduation}
-                  </dd>
+                <div className="flex items-start gap-2.5">
+                  <span aria-hidden="true" className="mt-[7px] h-1.5 w-1.5 shrink-0 bg-brand" />
+                  <div>
+                    <dt className="sr-only">Education</dt>
+                    <dd className="text-subtle">
+                      <span className="font-medium text-ink">{education.degree}</span>
+                      <br />
+                      {education.graduation}
+                    </dd>
+                  </div>
                 </div>
               </dl>
             </div>

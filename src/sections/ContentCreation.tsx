@@ -2,6 +2,10 @@ import { ExternalLink, Video } from 'lucide-react';
 import SectionHeading from '../components/SectionHeading';
 import { contentCreation } from '../data/portfolio';
 
+/**
+ * Secondary section — kept deliberately compact so it never competes
+ * with the featured software projects above it.
+ */
 export default function ContentCreation() {
   return (
     <section
@@ -12,31 +16,25 @@ export default function ContentCreation() {
       <div className="mx-auto max-w-content px-4 sm:px-6 lg:px-8">
         <div id="content-heading">
           <SectionHeading index="05" title="Content Creation">
-            A secondary activity: short-form educational videos about technology careers and AI
-            learning.
+            A secondary activity: short-form educational videos about technology careers
+            and AI learning.
           </SectionHeading>
         </div>
 
         <div className="nb-card grid gap-6 p-5 sm:p-7 lg:grid-cols-[1.4fr_1fr] lg:items-center">
           <div>
-            <div className="flex flex-wrap items-center gap-2">
-              <span className="border border-line bg-brand-soft px-2.5 py-1 font-mono text-[11px] font-medium text-brand-deep">
-                {contentCreation.platform}
-              </span>
-              <span className="border border-line/50 bg-cream px-2.5 py-1 font-mono text-[11px] text-subtle">
-                Edited with {contentCreation.tool}
-              </span>
-            </div>
-
-            <p className="mt-4 text-sm leading-relaxed text-ink sm:text-[15px]">
+            <p className="max-w-[58ch] text-[15px] leading-[1.7] text-ink sm:text-base">
               {contentCreation.description}
+            </p>
+            <p className="mt-3 font-mono text-xs text-subtle">
+              {contentCreation.platform} · edited with {contentCreation.tool}
             </p>
 
             <a
               href={contentCreation.url}
               target="_blank"
               rel="noreferrer"
-              className="mt-5 inline-flex items-center gap-2 border border-line bg-surface px-4 py-2.5 text-sm font-semibold text-ink shadow-nb-sm transition-transform hover:translate-x-[1px] hover:translate-y-[1px] hover:shadow-none active:translate-x-[2px] active:translate-y-[2px]"
+              className="mt-5 inline-flex min-h-[44px] items-center gap-2 border border-line bg-surface px-4 py-2.5 text-sm font-semibold text-ink shadow-nb-sm transition-transform hover:translate-x-[1px] hover:translate-y-[1px] hover:shadow-none active:translate-x-[2px] active:translate-y-[2px]"
             >
               <Video size={16} className="text-brand" aria-hidden="true" />
               {contentCreation.handle}
