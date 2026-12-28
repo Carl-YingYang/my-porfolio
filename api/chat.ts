@@ -1,5 +1,5 @@
 /// <reference types="node" />
-import { CARL_KNOWLEDGE_BASE } from './knowledge.js';
+import { CARL_KNOWLEDGE_BASE } from '../src/server/knowledge.js';
 
 // Minimal structural types for the Vercel serverless runtime (no extra dependency needed)
 type ChatRequest = { method?: string; body?: { message?: string } };

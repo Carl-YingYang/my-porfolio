@@ -21,7 +21,7 @@ import { fileURLToPath, pathToFileURL } from 'node:url';
 const here = dirname(fileURLToPath(import.meta.url));
 const repoRoot = join(here, '..');
 
-// --- Bundle api/chat.ts (rewriting the './knowledge.js' specifier to .ts) ---
+// --- Bundle api/chat.ts (rewriting the '../src/server/knowledge.js' specifier to .ts) ---
 const outDir = await mkdtemp(join(tmpdir(), 'omni-chat-api-'));
 const bundlePath = join(outDir, 'chat-api.mjs');
 
@@ -35,8 +35,10 @@ await build({
     {
       name: 'knowledge-ts',
       setup(buildApi) {
-        buildApi.onResolve({ filter: /^\.\/knowledge\.js$/ }, (args) => ({
-          path: join(dirname(args.importer), 'knowledge.ts'),
+        buildApi.onResolve({ filter: /knowledge\.js$/ }, (args) => ({
+          // Relative specifier (e.g. '../src/server/knowledge.js') resolved
+          // against the importer dir, with the .js extension swapped to .ts.
+          path: join(dirname(args.importer), args.path).replace(/\.js$/, '.ts'),
         }));
       },
     },

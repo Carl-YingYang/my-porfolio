@@ -56,7 +56,7 @@ Never hardcode API keys in source code.
 
 `api/chat.ts` — a Vercel serverless function that calls
 `https://api.groq.com/openai/v1/chat/completions` with the O.M.N.I. system
-context (defined in `api/knowledge.ts`) and the visitor's message. It handles
+context (defined in `src/server/knowledge.ts`) and the visitor's message. It handles
 missing credentials (`500`), invalid requests (`400`/`405`), provider errors
 (`502`), and timeouts (`504`). The chatbot UI lives in
 `src/components/ChatWidget.tsx` and degrades gracefully when the API is
