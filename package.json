@@ -5,9 +5,11 @@
   "type": "module",
   "scripts": {
     "dev": "vite",
+    "dev:api": "npx --yes vercel dev",
     "build": "vite build",
     "preview": "vite preview",
-    "lint": "eslint ."
+    "lint": "eslint .",
+    "test:api": "node scripts/test-chat-api.mjs"
   },
   "dependencies": {
     "framer-motion": "^11.0.0",
