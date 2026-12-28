@@ -92,16 +92,6 @@ export default function Projects() {
                     >
                       View on GitHub <ExternalLink size={13} aria-hidden="true" />
                     </a>
-                    {project.live && (
-                      <a
-                        href={project.live}
-                        target="_blank"
-                        rel="noreferrer"
-                        className="inline-flex min-h-[44px] items-center gap-1.5 border border-line bg-surface px-4 py-2.5 text-xs font-semibold text-ink shadow-nb-sm transition-transform hover:translate-x-[1px] hover:translate-y-[1px] hover:shadow-none active:translate-x-[2px] active:translate-y-[2px]"
-                      >
-                        Live website <ExternalLink size={13} aria-hidden="true" />
-                      </a>
-                    )}
                     {project.portfolio && (
                       <a
                         href={project.portfolio}
